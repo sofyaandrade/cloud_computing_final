@@ -2,9 +2,11 @@ package main
 
 import (
 	"encoding/json"
+	"errors"
 	"log"
 	"net/http"
 	"os"
+	"strconv"
 )
 
 const (
@@ -29,7 +31,7 @@ type APIResponse struct {
 }
 
 func main() {
-	router := NewRouter("data/treinos.json")
+	router := NewRouter("./api/data/treinos.json")
 
 	log.Println("API iniciada na porta 8080")
 	if err := http.ListenAndServe(":8080", router); err != nil {
@@ -41,9 +43,16 @@ func NewRouter(dataPath string) http.Handler {
 	mux := http.NewServeMux()
 
 	mux.HandleFunc("GET /status", statusHandler)
-	mux.HandleFunc("GET /treino", getTreinosHandler(dataPath))
+	mux.HandleFunc("GET /treinos", getTreinosHandler(dataPath))
+	mux.HandleFunc("GET /treino/{id}", getTreinoByIDHandler(dataPath))
 
 	return mux
+}
+
+func writeJSON(w http.ResponseWriter, statusCode int, response APIResponse) {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(statusCode)
+	json.NewEncoder(w).Encode(response)
 }
 
 func statusHandler(w http.ResponseWriter, r *http.Request) {
@@ -92,8 +101,45 @@ func loadTreinos(dataPath string) ([]Treino, error) {
 	return treinos, nil
 }
 
-func writeJSON(w http.ResponseWriter, statusCode int, response APIResponse) {
-	w.Header().Set("Content-Type", "application/json")
-	w.WriteHeader(statusCode)
-	json.NewEncoder(w).Encode(response)
+func getTreinoByIDHandler(dataPath string) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		id, err := strconv.Atoi(r.PathValue("id"))
+		if err != nil {
+			writeJSON(w, http.StatusNotFound, APIResponse{
+				Success: false,
+				Message: "Identificador inválido",
+			})
+			return
+		}
+
+		treino, err := findTreinoByID(dataPath, id)
+		if err != nil {
+			writeJSON(w, http.StatusNotFound, APIResponse{
+				Success: false,
+				Message: "Treino não encontrado",
+			})
+			return
+		}
+
+		writeJSON(w, http.StatusOK, APIResponse{
+			Success: true,
+			Message: "Treino encontrado com sucesso",
+			Data:    treino,
+		})
+	}
+}
+
+func findTreinoByID(dataPath string, id int) (Treino, error) {
+	treinos, err := loadTreinos(dataPath)
+	if err != nil {
+		return Treino{}, err
+	}
+
+	for _, treino := range treinos {
+		if treino.ID == id {
+			return treino, nil
+		}
+	}
+
+	return Treino{}, errors.New("treino não encontrado")
 }
