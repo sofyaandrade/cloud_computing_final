@@ -1,0 +1,92 @@
+[
+  {
+    "id": 1,
+    "nome": "Treino Inicial de Força",
+    "categoria": "Musculação",
+    "nivel": "Iniciante",
+    "duracao_minutos": 40,
+    "instrutor": "Marina Lopes",
+    "objetivo": "Adaptação muscular e ganho inicial de força"
+  },
+  {
+    "id": 2,
+    "nome": "Cardio HIIT Express",
+    "categoria": "Cardio",
+    "nivel": "Intermediário",
+    "duracao_minutos": 25,
+    "instrutor": "Rafael Costa",
+    "objetivo": "Melhora do condicionamento físico e gasto calórico"
+  },
+  {
+    "id": 3,
+    "nome": "Alongamento e Mobilidade",
+    "categoria": "Mobilidade",
+    "nivel": "Iniciante",
+    "duracao_minutos": 30,
+    "instrutor": "Camila Martins",
+    "objetivo": "Aumentar flexibilidade e reduzir tensão muscular"
+  },
+  {
+    "id": 4,
+    "nome": "Treino de Pernas Completo",
+    "categoria": "Musculação",
+    "nivel": "Intermediário",
+    "duracao_minutos": 55,
+    "instrutor": "Bruno Henrique",
+    "objetivo": "Fortalecimento de quadríceps, posterior e glúteos"
+  },
+  {
+    "id": 5,
+    "nome": "Core e Abdômen",
+    "categoria": "Funcional",
+    "nivel": "Iniciante",
+    "duracao_minutos": 20,
+    "instrutor": "Juliana Rocha",
+    "objetivo": "Fortalecer região abdominal e estabilização corporal"
+  },
+  {
+    "id": 6,
+    "nome": "Superior com Halteres",
+    "categoria": "Musculação",
+    "nivel": "Intermediário",
+    "duracao_minutos": 45,
+    "instrutor": "Felipe Andrade",
+    "objetivo": "Desenvolver força em peito, costas, ombros e braços"
+  },
+  {
+    "id": 7,
+    "nome": "Yoga para Recuperação",
+    "categoria": "Yoga",
+    "nivel": "Iniciante",
+    "duracao_minutos": 35,
+    "instrutor": "Ana Beatriz",
+    "objetivo": "Recuperação ativa, respiração e relaxamento"
+  },
+  {
+    "id": 8,
+    "nome": "Funcional Corpo Inteiro",
+    "categoria": "Funcional",
+    "nivel": "Avançado",
+    "duracao_minutos": 50,
+    "instrutor": "Diego Santos",
+    "objetivo": "Trabalhar força, resistência e coordenação"
+  },
+  {
+    "id": 9,
+    "nome": "Treino para Emagrecimento",
+    "categoria": "Cardio",
+    "nivel": "Intermediário",
+    "duracao_minutos": 45,
+    "instrutor": "Patrícia Lima",
+    "objetivo": "Aumentar gasto energético com exercícios combinados"
+  },
+  {
+    "id": 10,
+    "nome": "Glúteos e Posterior",
+    "categoria": "Musculação",
+    "nivel": "Intermediário",
+    "duracao_minutos": 50,
+    "instrutor": "Fernanda Alves",
+    "objetivo": "Fortalecer cadeia posterior e melhorar estabilidade"
+  }
+]
