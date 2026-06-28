@@ -6,6 +6,8 @@ import (
 	"log"
 	"net/http"
 	"os"
+	"path/filepath"
+	"runtime"
 	"strconv"
 )
 
@@ -31,12 +33,22 @@ type APIResponse struct {
 }
 
 func main() {
-	router := NewRouter("./api/data/treinos.json")
+	dataPath := resolveDataPath()
+	router := NewRouter(dataPath)
 
 	log.Println("API iniciada na porta 8080")
 	if err := http.ListenAndServe(":8080", router); err != nil {
 		log.Fatal(err)
 	}
+}
+
+func resolveDataPath() string {
+	_, sourceFile, _, ok := runtime.Caller(0)
+	if !ok {
+		return filepath.Join("api", "data", "treinos.json")
+	}
+
+	return filepath.Join(filepath.Dir(sourceFile), "data", "treinos.json")
 }
 
 func NewRouter(dataPath string) http.Handler {
