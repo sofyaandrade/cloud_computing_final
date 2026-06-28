@@ -23,18 +23,16 @@ Pré-requisitos:
 Passos:
 
 ```bash
-git clone https://github.com/sofyaandrade cloud_computing_final.git
-cd plataforma-treinos-cloud
+git clone https://github.com/sofyaandrade/cloud_computing_final.git
+cd cloud_computing_final
 go run ./api
 ```
 
 ou 
 
-
 ```bash
-git clone https://github.com/sofyaandrade cloud_computing_final.git
-cd plataforma-treinos-cloud
-cd api
+git clone https://github.com/sofyaandrade/cloud_computing_final.git
+cd cloud_computing_final/api
 go run main.go
 ```
 
@@ -71,3 +69,10 @@ curl http://localhost:8080/status
 curl http://localhost:8080/treinos
 curl http://localhost:8080/treino/1
 ```
+
+## Estrutura do projeto
+
+- `api/`: código da API, testes e arquivo JSON com os dados.
+- `.github/workflows/`: configuração do GitHub Actions.
+- `Dockerfile`: arquivo para executar a aplicação em container.
+- `README.md`: instruções do projeto.
